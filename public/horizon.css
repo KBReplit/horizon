@@ -1,0 +1,329 @@
+/* Horizon V1 — homepage styles.
+   The style image is the whole design; this CSS only places the
+   functional overlays and the settings panel. The active style's
+   accent colour arrives as the --accent custom property. */
+
+:root {
+  --accent: #f6b73c;
+  --text: #fff;
+  --panel-bg: rgba(12, 12, 18, 0.88);
+  --panel-border: rgba(255, 255, 255, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: #0a0a10;
+}
+
+/* Full-screen style image (the homepage artwork). */
+#bg {
+  position: fixed;
+  inset: 0;
+  background-color: #0a0a10;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.35s ease;
+}
+
+/* --- Search bar overlay ------------------------------------------
+   Positioned over the baked-in bar via inline left/top/width/height
+   (percentages from styles.json). Transparent until focused, so the
+   baked-in bar art shows through. */
+#searchBar {
+  position: fixed;
+  z-index: 10;
+}
+
+#searchInput {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  /* Clear the baked-in link icon (left) and arrow button (right). */
+  padding: 0 9% 0 7%;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: clamp(14px, 1.35vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  outline: none;
+  caret-color: var(--accent);
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* While typing, frost the bar interior so the baked-in placeholder
+   text behind it blurs out instead of doubling with the typed text. */
+#searchInput:focus,
+#searchInput.has-value {
+  background: rgba(8, 8, 14, 0.30);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  text-shadow: none;
+}
+
+#searchInput::placeholder { color: rgba(255, 255, 255, 0.55); }
+
+/* Transparent hit area over the baked-in arrow button (right end). */
+#searchGo {
+  position: absolute;
+  top: 0;
+  right: 0.6%;
+  width: 6.5%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 0 999px 999px 0;
+  padding: 0;
+}
+#searchGo:hover { box-shadow: inset 0 0 22px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* --- Gear overlay (top-right, over the baked-in gear) --- */
+#gearBtn {
+  position: fixed;
+  z-index: 10;
+  right: 2.1%;
+  top: 3.0%;
+  width: 3.4vw;
+  min-width: 30px;
+  max-width: 52px;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: box-shadow 0.18s ease;
+}
+#gearBtn:hover,
+#gearBtn:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 22px color-mix(in srgb, var(--accent) 65%, transparent);
+  outline: none;
+}
+
+/* --- Quick links --- */
+#quickLinks {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 90vw;
+}
+
+#quickLinks a {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(10, 10, 16, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+#quickLinks a:hover {
+  border-color: var(--accent);
+  background: rgba(10, 10, 16, 0.55);
+}
+
+/* --- Settings panel --- */
+#settingsOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+#settingsOverlay[hidden] { display: none; }
+
+#settingsPanel {
+  width: min(600px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 22px 24px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  scrollbar-width: thin;
+}
+
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.settings-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+#settingsClose {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+#settingsClose:hover { opacity: 1; }
+
+#settingsPanel section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+#settingsPanel h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+.hint {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+#styleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.style-thumb {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  background: #111;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.style-thumb:hover { transform: translateY(-2px); }
+.style-thumb.active { border-color: var(--accent); }
+.style-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.style-thumb span {
+  display: block;
+  padding: 5px 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pill.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+#settingsPanel select,
+#settingsPanel input[type="text"] {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+#settingsPanel select:focus,
+#settingsPanel input[type="text"]:focus { border-color: var(--accent); }
+#settingsPanel select option { color: #111; }
+
+.row { display: flex; gap: 12px; }
+.row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.row label.grow { flex: 1; }
+#panicKey { width: 90px; }
+
+.btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: #fff;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+
+.ql-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+.ql-row input[type="text"] { flex: 1; min-width: 0; }
+.ql-row input.ql-label { flex: 0 0 32%; }
+.ql-del {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+.ql-del:hover { border-color: #ff5a5a; color: #ff5a5a; }
+
+.version {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}

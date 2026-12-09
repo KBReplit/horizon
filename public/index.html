@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon V1</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/horizon.css" />
+</head>
+<body>
+  <!--
+    The active style image IS the homepage. The HORIZON logo, V1, search
+    bar and gear are baked into the image, so the page renders no second
+    logo or bar — only transparent functional overlays positioned over the
+    baked-in ones (percentages come from styles.json, per style).
+  -->
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- Functional search overlay, positioned over the baked-in bar. -->
+  <div id="searchBar">
+    <input
+      id="searchInput"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-label="Enter URL or search"
+    />
+    <button id="searchGo" type="button" aria-label="Go"></button>
+  </div>
+
+  <!-- Functional gear overlay, positioned over the baked-in gear. -->
+  <button id="gearBtn" type="button" aria-label="Settings"></button>
+
+  <!-- Quick links (editable in Settings), shown just under the bar. -->
+  <nav id="quickLinks" aria-label="Quick links"></nav>
+
+  <!-- Settings panel -->
+  <div id="settingsOverlay" hidden>
+    <div id="settingsPanel" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="settings-head">
+        <h2>Settings</h2>
+        <button id="settingsClose" type="button" aria-label="Close settings">&times;</button>
+      </div>
+
+      <section>
+        <h3>Style</h3>
+        <p class="hint">Pick a look. New styles can be added by dropping an image into the styles folder.</p>
+        <div id="styleGrid"></div>
+      </section>
+
+      <section>
+        <h3>Search engine</h3>
+        <div id="engineList" class="pill-row"></div>
+      </section>
+
+      <section>
+        <h3>Tab cloak</h3>
+        <p class="hint">Disguise this tab as something else.</p>
+        <select id="cloakSelect">
+          <option value="off">Off — Horizon V1</option>
+          <option value="docs">Google Docs</option>
+          <option value="slides">Google Slides</option>
+          <option value="classroom">Google Classroom</option>
+          <option value="wikipedia">Wikipedia</option>
+          <option value="drive">Google Drive</option>
+          <option value="calculator">Calculator</option>
+          <option value="campus">Infinite Campus</option>
+        </select>
+      </section>
+
+      <section>
+        <h3>Panic key</h3>
+        <p class="hint">Press this key anywhere on the page to jump to a safe site instantly.</p>
+        <div class="row">
+          <label>Key <input id="panicKey" type="text" maxlength="12" /></label>
+          <label class="grow">Go to <input id="panicUrl" type="text" /></label>
+        </div>
+      </section>
+
+      <section>
+        <h3>Quick links</h3>
+        <p class="hint">Shortcuts shown under the search bar.</p>
+        <div id="quickLinkEditor"></div>
+        <button id="addQuickLink" type="button" class="btn">+ Add link</button>
+      </section>
+
+      <section>
+        <h3>Stealth</h3>
+        <p class="hint">Open Horizon inside a blank tab, so the tab itself looks empty.</p>
+        <button id="aboutBlankBtn" type="button" class="btn">Open in about:blank</button>
+      </section>
+
+      <p class="version">Horizon V1 &middot; Ultraviolet + Bare server</p>
+    </div>
+  </div>
+
+  <script src="/uv.bundle.js"></script>
+  <script src="/uv.config.js"></script>
+  <script src="/baremux/index.js"></script>
+  <script src="/horizon.js"></script>
+</body>
+</html>
